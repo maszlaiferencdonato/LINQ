@@ -54,12 +54,12 @@ namespace Listak
 
 
             //6) feladat: Hanyadik szám a szamsorB-ben a 243? (Hol van a listában a 243?)
-            int holVan= szamsorB.FindIndex(x=> x==243);
+            int holVan = szamsorB.FindIndex(x => x == 243);
             Console.WriteLine($"6.feladat: {holVan}");
 
 
             //7) feladat: Hanyadik a "6615DE" típusú patron a listában?
-            int hanyadik = tintapatronok.FindIndex(x => x.Contains( "6615DE"));
+            int hanyadik = tintapatronok.FindIndex(x => x.Contains("6615DE"));
             Console.WriteLine($"7.feladat: {hanyadik}");
 
 
@@ -74,12 +74,12 @@ namespace Listak
 
 
             //10) feladat: Hányadik nap volt a legmagasabb az EUR árfolyam?
-            int hanyadikNap = arfolyam.FindIndex(x => x== arfolyam.Max());
+            int hanyadikNap = arfolyam.FindIndex(x => x == arfolyam.Max());
             Console.WriteLine($"10.feladat: {hanyadikNap}");
 
 
             //11) feladat: Készítsük el a szamsorB listából a benne lévő számok négyzetgyökeinek listáját!
-            List<double> negyzetgyokok = szamsorB.Select(x=> Math.Sqrt(x)).ToList();
+            List<double> negyzetgyokok = szamsorB.Select(x => Math.Sqrt(x)).ToList();
             for (int i = 0; i < szamsorB.Count; i++)
             {
                 Console.WriteLine($"11. feladat:{negyzetgyokok[i]}");
@@ -87,11 +87,30 @@ namespace Listak
 
 
             //12) feladat: A 330 feletti EUR értékeket 1 tiz. jegyre kerekítve szeretnénk megkapni egy másik listában.
-            List<double> kerekit = arfolyam.Where(x=> x >330)
-                .Select(y=> Math.Round(y,1)).ToList();
-            
+            List<double> kerekit = arfolyam.Where(x => x > 330)
+                .Select(y => Math.Round(y, 1)).ToList();
 
 
+            //1) Kérem a 10 legnagyobb páros számot csökkenően rendezetten!
+            List<int> parosSzamok = szamsor.Where(x => x % 2 == 0).OrderByDescending(x => x).Take(10).ToList();
+            foreach (var szam in parosSzamok)
+            {
+                Console.WriteLine($"1. feladat:{szam}");
+            }
+
+
+            //2) Listázza ki jelenként, hogy melyik hányszor fordult elő!
+            int hanyszor = jelek.GroupBy();
+            Console.WriteLine($"2.feladat: {hanyszor}");
+
+
+            //3) 
+            //a) Mely napon volt a legmagasabb az árfolyam?
+            int legmagasabbNap = arfolyam.FindIndex(x => x == arfolyam.Max());
+            Console.WriteLine($"3.feladat a: {legmagasabbNap}");
+            //b) Az adatsorban mekkora volt a legnagyobb kulombseg az arfolyamba
+            double legnagyobbKulonbseg = arfolyam.Max() - arfolyam.Min();
+            Console.WriteLine($"3.feladat b: {legnagyobbKulonbseg}");
         }
     }
 }
